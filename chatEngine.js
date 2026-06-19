@@ -1,4 +1,4 @@
-import { DISEASE_DATABASE, HOSPITALS, HEALTH_TIPS, MEDICATIONS } from '../data/knowledgeBase';
+import { DISEASE_DATABASE, HOSPITALS, HEALTH_TIPS, MEDICATIONS } from './knowledgeBase';
 import { getHealthcareIndex, getHealthcareMeta } from './healthcareDataset';
 
 export const processInput = (text) => {

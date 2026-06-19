@@ -1,65 +1,54 @@
-import React, { useState } from 'react';
-import Sidebar from './components/sideBar';
-import ChatHeader from './components/ChatHeader';
-import MessageList from './components/MessageList';
-import InputArea from './components/inputArea';
-import { processInput } from './utils/chatEngine';
+import React, { useState } from "react";
+import MessageList from "./MessageList";
+import InputArea from "./InputArea";
+import { processInput } from "./chatEngine";
 
 export default function App() {
   const [messages, setMessages] = useState([
-    { 
-      id: 1, 
-      text: "Hello! I am HealthGuard AI. I can help you with disease information, symptom checking, and finding nearby clinics. How can I help you today?", 
-      sender: 'bot',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    }
+    {
+      id: 1,
+      text: "Hi 👋 मैं HealthGuard AI हूँ, आपकी help ke liye ready hoon!",
+      sender: "bot",
+    },
   ]);
+
   const [isTyping, setIsTyping] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const handleSendMessage = (text) => {
-    const userMessage = {
+    if (!text.trim()) return;
+
+    const userMsg = {
       id: Date.now(),
-      text: text,
-      sender: 'user',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      text,
+      sender: "user",
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMsg]);
     setIsTyping(true);
 
-    // Simulate AI network delay
     setTimeout(() => {
-      const responseText = processInput(userMessage.text);
-      const botMessage = {
+      const botMsg = {
         id: Date.now() + 1,
-        text: responseText,
-        sender: 'bot',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      }
-      setMessages(prev => [...prev, botMessage]);
-      setIsTyping(false);
-    }, 1000);
-  };
+        text: processInput(text),
+        sender: "bot",
+      };
 
-  const handleQuickAction = (text) => {
-    if (window.innerWidth < 768) setIsSidebarOpen(false);
-    handleSendMessage(text);
+      setMessages((prev) => [...prev, botMsg]);
+      setIsTyping(false);
+    }, 800);
   };
 
   return (
-    <div className="flex h-screen bg-gray-50 font-sans overflow-hidden">
-      <Sidebar 
-        isOpen={isSidebarOpen} 
-        onClose={() => setIsSidebarOpen(false)} 
-        onQuickAction={handleQuickAction}
-      />
+    <div className="h-screen flex justify-center bg-[#0b1220]">
 
-      <div className="flex-1 flex flex-col md:ml-64 h-full">
-        <ChatHeader onOpenSidebar={() => setIsSidebarOpen(true)} />
+      <div className="w-full max-w-3xl flex flex-col bg-[#111827]">
+
         <MessageList messages={messages} isTyping={isTyping} />
-        <InputArea onSendMessage={handleSendMessage} disabled={isTyping} />
+
+        <InputArea onSendMessage={handleSendMessage} />
+
       </div>
     </div>
   );
 }
+

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ShieldAlert, X, MapPin, Stethoscope, Phone, Heart, Pill, Lightbulb, HelpCircle } from 'lucide-react';
-import { DISEASE_DATABASE } from '../data/knowledgeBase';
+import { DISEASE_DATABASE } from "./knowledgeBase";
 
 export default function Sidebar({ isOpen, onClose, onQuickAction }) {
   return (

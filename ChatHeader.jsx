@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, Info, Database, AlertCircle } from 'lucide-react';
-import { getHealthcareMeta } from '../utils/healthcareDataset';
+import { getHealthcareMeta } from "./healthcareDataset";
 
 export default function ChatHeader({ onOpenSidebar }) {
   const [dbStatus, setDbStatus] = useState({ loaded: false, error: null, rowCount: 0 });
